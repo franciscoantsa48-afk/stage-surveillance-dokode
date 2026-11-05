@@ -1,7 +1,7 @@
 function lancerLeCalcul() {
   console.log("Début du calcul...");
-  // Erreur volontaire
-  const resultat = 10 / 0;
+  // Erreur volontaire : on appelle une fonction qui n'existe pas
+  const resultat = fonctionQuiNExistePas();
   console.log(resultat);
 }
 

@@ -9,24 +9,17 @@
   <p>Clique sur le bouton pour déclencher une erreur.</p>
   <button id="btn-error">Déclencher une erreur</button>
 
-  <!-- SDK Sentry (chargé depuis le CDN) -->
-  <script src="dist/bundle.js"></script>
-
-  <!-- Ton DSN GlitchTip (remplace par le tien !) -->
+  <!-- 1. On charge d'abord le SDK Sentry -->
+  <script src="https://browser.sentry-cdn.com/7.114.0/bundle.min.js"></script>
   <script>
     Sentry.init({
       dsn: "http://ca6dc86a6c324dbdb035b8764bf8619a@localhost:8000/1",
       environment: "development",
-      release: "app-test@1.0.0"
+      release: "app-test@1.0.0" 
     });
   </script>
 
-  <!-- Le code qui déclenche l'erreur -->
-  <script>
-    document.getElementById("btn-error").addEventListener("click", function() {
-      // Provoque volontairement une erreur
-      undefinedFunctionQuiNExistePas();
-    });
-  </script>
+  <!-- 2. On charge ensuite ton code minifié qui contient l'erreur -->
+  <script src="../dist/bundle.js"></script>
 </body>
 </html>

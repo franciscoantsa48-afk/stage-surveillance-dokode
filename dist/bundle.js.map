@@ -1,1 +1,7 @@
-{"debug_id":"e2f5b6f5-6231-54c7-8c36-ad6500330890","mappings":";MAAA,SAASA,GAAiB,CACxB,QAAQ,IAAI,uBAAoB,EAGhC,QAAQ,IADS,GACG,CACtB,CAEA,SAAS,eAAe,WAAW,EAAE,iBAAiB,QAASA,CAAc","names":["lancerLeCalcul"],"sources":["../app.js"],"sourcesContent":["function lancerLeCalcul() {\r\n  console.log(\"Début du calcul...\");\r\n  // Erreur volontaire\r\n  const resultat = 10 / 0;\r\n  console.log(resultat);\r\n}\r\n\r\ndocument.getElementById(\"btn-error\").addEventListener(\"click\", lancerLeCalcul);"],"version":3}
+{
+  "version": 3,
+  "sources": ["../app.js"],
+  "sourcesContent": ["function lancerLeCalcul() {\r\n  console.log(\"D\u00E9but du calcul...\");\r\n  // Erreur volontaire : on appelle une fonction qui n'existe pas\r\n  const resultat = fonctionQuiNExistePas();\r\n  console.log(resultat);\r\n}\r\n\r\ndocument.getElementById(\"btn-error\").addEventListener(\"click\", lancerLeCalcul);"],
+  "mappings": "MAAA,SAASA,GAAiB,CACxB,QAAQ,IAAI,uBAAoB,EAEhC,IAAMC,EAAW,sBAAsB,EACvC,QAAQ,IAAIA,CAAQ,CACtB,CAEA,SAAS,eAAe,WAAW,EAAE,iBAAiB,QAASD,CAAc",
+  "names": ["lancerLeCalcul", "resultat"]
+}
