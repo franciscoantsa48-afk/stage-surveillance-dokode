@@ -1,0 +1,59 @@
+version: "3.8"
+
+x-environment: &default-environment
+  DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres
+  SECRET_KEY: sBorP7dgxbeaSyRlp6vJAjYq25uUHVcEN4QZhKwDT8F9OmCz1L
+  PORT: 8000
+  EMAIL_URL: consolemail://
+  GLITCHTIP_DOMAIN: http://localhost:8000
+  CSRF_TRUSTED_ORIGINS: http://localhost:8000
+  DEFAULT_FROM_EMAIL: noreply@localhost
+  CELERY_WORKER_AUTOSCALE: "1,2"
+  CELERY_WORKER_MAX_TASKS_PER_CHILD: "1000"
+  ENABLE_OPENAPI: "False"
+  ACCOUNT_EMAIL_VERIFICATION: "none"
+  VALKEY_URL: redis://valkey:6379
+
+x-depends_on: &default-depends_on
+  - postgres
+  - valkey
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: "trust"
+    restart: unless-stopped
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  valkey:
+    image: valkey/valkey:8
+    restart: unless-stopped
+
+  web:
+    image: glitchtip/glitchtip:latest
+    depends_on: *default-depends_on
+    ports:
+      - "8000:8000"
+    environment:
+      <<: *default-environment
+    restart: unless-stopped
+
+  worker:
+    image: glitchtip/glitchtip:latest
+    command: ./bin/run-celery-with-beat.sh
+    depends_on: *default-depends_on
+    environment:
+      <<: *default-environment
+    restart: unless-stopped
+
+  migrate:
+    image: glitchtip/glitchtip:latest
+    command: ./bin/run-migrate.sh
+    depends_on: *default-depends_on
+    environment:
+      <<: *default-environment
+
+volumes:
+  pg-data:
