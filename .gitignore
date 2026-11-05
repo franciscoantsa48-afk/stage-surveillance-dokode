@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Données Docker
+data/
+volumes/
+
+# Python / Node
+__pycache__/
+node_modules/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
