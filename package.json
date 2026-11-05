@@ -1,0 +1,11 @@
+{
+  "name": "app-test",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild app.js --bundle --minify --sourcemap --outfile=dist/bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "@sentry/cli": "^2.28.0"
+  }
+}
