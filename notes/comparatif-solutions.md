@@ -17,8 +17,8 @@ Date : octobre 2026 — Auteur : Francisco
 |---|---|---|---|---|
 | Auto-hébergé | ✅ | ✅ | ✅ | ✅ |
 | Compatible SDK Sentry | ✅ (natif) | ✅ | ❌ | ❌ |
-| RAM min. | ~8-16 Go (lourd) | ~1-2 Go | ~4-8 Go | ~4 Go |
-| Installation Docker | complexe | **simple** | moyenne | simple |
+| RAM min. | 16 Go (min. officiel), ~10 conteneurs en profil errors-only | ~512 Mo (min.) / 1-2 Go (confortable) | ~4-8 Go | ~4 Go |
+| Installation Docker | très complexe (~65 conteneurs, 16 Go RAM min.) | simple (3-4 conteneurs) | moyenne | simple |
 | Erreurs | ✅ | ✅ | ✅ | ✅ |
 | APM / traces | ✅ | ⚠️ via OTel | ✅ natif | ✅ natif |
 | Source maps | ✅ | ✅ | ❌ | ❌ |
@@ -35,3 +35,11 @@ Date : octobre 2026 — Auteur : Francisco
 
 ## Sources consultées
 - (à compléter : URL + date de consultation)
+## Sources consultées
+- https://glitchtip.com/documentation — consulté le JJ/11/2026
+- https://docs.sentry.io/self-hosted/ — consulté le JJ/11/2026
+- https://www.elastic.co/guide/en/apm/guide/current/index.html — consulté le JJ/11/2026
+- https://signoz.io/docs/ — consulté le JJ/11/2026
+- https://glitchtip.com/documentation/install — consulté le 05/11/2026 (config GlitchTip)
+- https://glitchtip.com/blog/2025-11-13-glitchtip-5-2-released/ — consulté le 05/11/2026 (RAM 256 Mo sans Valkey)
+- https://developers.sentry.dev/self-hosted/ — consulté le 05/11/2026 (Sentry self-hosted : 16 Go RAM, ~65 services)
