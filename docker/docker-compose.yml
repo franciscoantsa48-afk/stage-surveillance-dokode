@@ -78,7 +78,9 @@ services:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:                          # <-- AJOUTE CES DEUX LIGNES
+      - grafana-data:/var/lib/grafana # <-- ICI
     restart: unless-stopped
-
 volumes:
   pg-data:
+  grafana-data:
