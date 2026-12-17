@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de Bord de Test - Francisco</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1e1e2f; color: white; text-align: center; padding-top: 50px; }
+        h1 { color: #4CAF50; }
+        .container { display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .card { background-color: #2b2b40; padding: 20px; border-radius: 8px; width: 250px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        .btn { padding: 12px; margin-top: 15px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; text-decoration: none; display: block; color: white;}
+        .btn-error { background-color: #e74c3c; }
+        .btn-lenteur { background-color: #f39c12; }
+        .btn-login { background-color: #3498db; }
+        .btn-js { background-color: #9b59b6; }
+        .btn:hover { opacity: 0.8; }
+        footer { margin-top: 50px; font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>Application de Test - Surveillance</h1>
+
+    <div class="container">
+        <!-- Boutons Serveur (Python) -->
+        <div class="card">
+            <h3>Erreur Serveur</h3>
+            <p>Division par zéro (Python)</p>
+            <a href="/erreur" class="btn btn-error">Déclencher 2/0</a>
+        </div>
+
+        <div class="card">
+            <h3>Lenteur Serveur</h3>
+            <p>Requête DB lente (Python)</p>
+            <a href="/db-lente" class="btn btn-lenteur">Simuler 2s de lenteur</a>
+        </div>
+
+        <div class="card">
+            <h3>Erreur Login</h3>
+            <p>Exception personnalisée</p>
+            <a href="/login-test" class="btn btn-login">Provoquer l'erreur</a>
+        </div>
+
+        <!-- Bouton Navigateur (JavaScript) -->
+        <div class="card">
+            <h3>Erreur Navigateur</h3>
+            <p>Fonction inexistante (JS)</p>
+            <button id="btn-error" class="btn btn-js">Déclencher ReferenceError</button>
+        </div>
+    </div>
+
+    <footer>Francisco | DOKODE 2026</footer>
+
+    <!-- SDK Sentry pour le navigateur -->
+    <script src="https://browser.sentry-cdn.com/7.114.0/bundle.min.js"></script>
+    <script>
+        document.getElementById('btn-error').addEventListener('click', function() {
+            // URL corrigée avec la clé dans les paramètres
+            const url = "http://localhost:8000/api/1/store/?sentry_key=ca6dc86a6c324dbdb035b8764bf8619a";
+            
+            fetch(url, {
+                method: "POST",
+                headers: { 
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    event_id: crypto.randomUUID(), // ID unique obligatoire
+                    timestamp: new Date().toISOString(), // Date obligatoire
+                    message: "ReferenceError: fonctionQuiNExistePas is not defined",
+                    level: "error",
+                    platform: "javascript",
+                    server_name: "localhost", // Champ souvent requis
+                    release: "app-test@1.0.0",
+                    environment: "development"
+                })
+            }).then(response => {
+                if(response.ok) {
+                    alert("✅ Erreur JS envoyée avec succès à GlitchTip !");
+                } else {
+                    // Si ça échoue encore, on affiche le détail
+                    response.text().then(text => alert("❌ Erreur " + response.status + " : " + text));
+                }
+            }).catch(error => {
+                alert("❌ Impossible de contacter GlitchTip: " + error);
+            });
+        });
+    </script>
+</body>
+</html>

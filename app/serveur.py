@@ -1,3 +1,4 @@
+from flask import Flask, request, render_template
 from flask import Flask, request
 import sentry_sdk
 import time
@@ -19,7 +20,7 @@ def masquer_donnees_sensibles(event, hint):
 
 # --- 3. Configuration Sentry ---
 sentry_sdk.init(
-    dsn="http://ca6dc86a6c324dbdb035b8764bf8619a@host.docker.internal:8000/1",
+    dsn="http://ca6dc86a6c324dbdb035b8764bf8619a@127.0.0.1:8000/1",
     traces_sample_rate=1.0,
     release="app-test@1.0.0",
     before_send=masquer_donnees_sensibles,
@@ -59,11 +60,11 @@ def after_request(response):
 # --- 6. Routes ---
 @app.route('/')
 def accueil():
-    return "Serveur de test opérationnel. Va sur /erreur pour planter."
+    return render_template('index.html')
 
 @app.route('/erreur')
 def erreur():
-    1 / 0
+    2 / 0
 
 @app.route('/db-lente')
 def db_lente():
@@ -76,6 +77,11 @@ def db_lente():
 def login():
     password = request.json.get('password')
     raise Exception("Erreur volontaire lors du login")
+
+# --- NOUVELLE ROUTE POUR LE TEST GET ---
+@app.route('/login-test')
+def login_test():
+    raise Exception("Erreur volontaire lors du login (test navigateur)")
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
